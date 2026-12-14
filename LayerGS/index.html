@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LayerGS: Layer-Based Gaussian Splatting with 3D Error Guidance for Sparse-View CT Reconstruction</title>
+  <meta name="description" content="LayerGS (WACV 2027): layer-based Gaussian splatting with 3D error guidance for sparse-view CT reconstruction.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Icons: Font Awesome (PDF, GitHub, poster) and Academicons (arXiv) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --brown: #A0571D; --text: #1f1f1f; --muted: #6b6b6b; --line: #e6e0d6; --bg-soft: #f7f3ee; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Source Sans 3", Calibri, Arial, sans-serif; color: var(--text); line-height: 1.55; font-size: 18px; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+    header.wrap { text-align: center; padding: 80px 24px 36px; }
+    main.wrap { padding-bottom: 80px; }
+    h1 { font-size: 1.85rem; line-height: 1.25; margin: 0 0 20px; font-weight: 700; }
+    .authors { font-size: 1.2rem; margin-bottom: 6px; }
+    .authors span { white-space: nowrap; margin: 0 10px; }
+    .affils { color: var(--muted); font-size: 1rem; }
+    .affils span { margin: 0 10px; white-space: nowrap; }
+    .venue { margin-top: 14px; font-weight: 700; color: var(--text); font-size: 1.15rem; }
+    section { padding: 30px 0; }
+    h2 { font-size: 1.6rem; margin: 0 0 16px; text-align: center; }
+    .placeholder { background: var(--bg-soft); border: 1px dashed #cfc5b6; border-radius: 8px; padding: 26px;
+                   text-align: center; color: var(--muted); font-style: italic; }
+    @media (max-width: 600px) { h1 { font-size: 1.6rem; } body { font-size: 17px; } }
+    .bibtex { position: relative; }
+    .bibtex pre { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px; padding: 50px 20px 18px;
+                  margin: 0; overflow-x: auto; font-size: 0.66rem; line-height: 1.5;
+                  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .copy { position: absolute; top: 10px; right: 10px; border: 1px solid #cfc5b6; background: #fff; color: var(--text);
+            border-radius: 6px; padding: 4px 12px; font: inherit; font-size: 0.85rem; cursor: pointer; }
+    .copy:hover { border-color: var(--brown); color: var(--brown); }
+    .abstract { text-align: justify; margin: 0; hyphens: auto; }
+    .fig { margin: 0; }
+    section.teaser { padding-top: 0; }
+    .teaser .fig { width: 60%; margin: 0 auto; }
+    .teaser .layer-labels { position: relative; height: 1.6em; font-size: 0.9rem; font-weight: 600; }
+    .teaser .layer-labels span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+    .fig img { width: 100%; display: block; }
+    .fig figcaption { margin-top: 14px; font-size: 0.95rem; color: #444; text-align: justify; }
+    .buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; border-radius: 999px;
+           background: #222; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .btn[href]:hover { background: var(--brown); }
+    .btn i { font-size: 1.05em; }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <h1>Layer-Based Gaussian Splatting with 3D Error Guidance<br>for Sparse-View CT Reconstruction</h1>
+    <div class="authors">
+      <span>Artem Merinov<sup>1</sup></span>
+      <span>Xia Li<sup>2</sup></span>
+      <span>Alessandro Torcinovich<sup>1,3</sup></span>
+      <span>Oswald Lanz<sup>1</sup></span>
+    </div>
+    <div class="affils">
+      <span><sup>1</sup>Free University of Bozen-Bolzano, Italy</span>
+      <span><sup>2</sup>Shanghai Jiao Tong University, China</span>
+      <span><sup>3</sup>ETH Zurich, Switzerland</span>
+    </div>
+    <div class="venue">WACV 2027</div>
+
+    <!-- Buttons: add href="..." to each <a> when the link exists -->
+    <div class="buttons">
+      <a class="btn"><!-- TODO: paper link (CVF Open Access) -->
+        <i class="fas fa-file-pdf"></i> Paper</a>
+      <a class="btn"><!-- TODO: arXiv link -->
+        <i class="ai ai-arxiv"></i> arXiv</a>
+      <a class="btn"><!-- TODO: code link (https://github.com/artmerinov/LayerGS) -->
+        <i class="fab fa-github"></i> Code</a>
+      <a class="btn"><!-- TODO: poster link (e.g. static/poster.pdf) -->
+        <i class="fas fa-file-image"></i> Poster</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="teaser">
+      <figure class="fig">
+        <div class="layer-labels" aria-hidden="true">
+          <span style="left: 10%">Layer 1</span>
+          <span style="left: 44.4%">Layer 2</span>
+          <span style="left: 85.9%">Layer <i>L</i></span>
+        </div>
+        <img src="static/layers.png" alt="Gaussians added layer by layer: Layer 1 + Layer 2 + … + Layer L">
+      </figure>
+    </section>
+
+    <section>
+      <h2>Abstract</h2>
+      <p class="abstract">This work presents a geometry-aware, layer-based Gaussian Splatting approach for sparse-view CT reconstruction. Existing Gaussian-based methods typically rely on a single dense initialization followed by local refinement through 2D projection gradients and density control. However, in sparse-view settings, this 2D supervisory signal is underdetermined, often leading to 3D structural misalignment and overfitting to observed views. To address this, we propose an additive reconstruction approach that progressively builds the volumetric representation through successive layers of Gaussian primitives, imposing a coarse-to-fine structural bias. By leveraging the known scanner geometry, we back-project 2D residuals to reconstruct a 3D error-field, providing direct structural guidance for both the placement of new primitives and the fusion of redundant ones. This process acts as an adaptive importance sampling mechanism in 3D space, directing model capacity to regions with high error. We evaluate our approach on sparse-view computed tomography reconstruction tasks, demonstrating improved performance over existing methods.</p>
+    </section>
+
+    <section>
+      <h2>Method</h2>
+      <figure class="fig">
+        <img src="static/pipeline.png" alt="Layer-based reconstruction pipeline">
+        <figcaption><b>Overview of the layer-based reconstruction pipeline.</b> (a) A classical solver generates an initial volume to guide the sampling of the first Gaussian layer and to compute an object mask. (b) The iterative loop renders the current set of Gaussians via rasterization and voxelization to produce predicted projection images, which are compared with the ground truth to compute residual maps. (c) These residuals are reconstructed into a 3D volumetric error map, which guides an importance sampling strategy: positive-error regions are sampled for densification (adding a new layer of Gaussians), while negative-error regions are sampled for sparsification (fusing existing Gaussians). The properties of the new Gaussians are adaptively initialized based on the local error magnitude and the current model state.</figcaption>
+      </figure>
+    </section>
+
+
+    <section>
+      <h2>BibTeX</h2>
+      <!-- TODO: add pages once the WACV 2027 proceedings are out -->
+      <div class="bibtex">
+        <button class="copy" type="button" onclick="copyBibtex(this)">Copy</button>
+        <pre id="bibtex">@inproceedings{merinov2027layergs,
+  title     = {Layer-Based {Gaussian} Splatting with {3D} Error Guidance for Sparse-View {CT} Reconstruction},
+  author    = {Merinov, Artem and Li, Xia and Torcinovich, Alessandro and Lanz, Oswald},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year      = {2027}
+}</pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function copyBibtex(btn) {
+      const text = document.getElementById("bibtex").innerText;
+      const done = () => { btn.textContent = "Copied!"; setTimeout(() => btn.textContent = "Copy", 1500); };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done);
+      } else {  // fallback, e.g. when the file is opened directly from disk
+        const t = document.createElement("textarea");
+        t.value = text; document.body.appendChild(t); t.select();
+        document.execCommand("copy"); t.remove(); done();
+      }
+    }
+  </script>
+</body>
+</html>
